@@ -122,6 +122,9 @@ public interface ISpheneHub
     Task<List<AreaBoundSyncshellDto>> GroupGetAreaBoundSyncshells();
     Task<bool> GroupRequestAreaBoundJoin(AreaBoundJoinRequestDto joinRequest);
     Task GroupRespondToAreaBoundJoin(AreaBoundJoinResponseDto joinResponse);
+    Task<bool> GroupSetAreaBoundConsent(AreaBoundJoinConsentRequestDto consentRequest);
+    Task<bool> GroupCheckAreaBoundConsent(string syncshellGID);
+    Task<bool> GroupResetAreaBoundConsent(string syncshellGID);
     Task BroadcastAreaBoundSyncshells(LocationInfo userLocation);
 
     Task UserAddPair(UserDto user);
