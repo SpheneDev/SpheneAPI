@@ -57,4 +57,9 @@ public record ServerInfo
     /// UserGetFollowingFeed. Additive contract - the hub ApiVersion stays
     /// unchanged, older servers report false and clients gate the UI.</summary>
     public bool PublicProfilesEnabled { get; set; }
+
+    /// <summary>Support-report upload/admin capability: the hub exposes
+    /// UserSubmitSupportReport and the admin support-report methods. Additive
+    /// contract - older servers report false and clients must not invoke them.</summary>
+    public bool SupportReportsEnabled { get; set; }
 }

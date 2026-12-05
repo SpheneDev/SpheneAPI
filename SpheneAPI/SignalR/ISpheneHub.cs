@@ -6,6 +6,7 @@ using Sphene.API.Dto.CharaData;
 using Sphene.API.Dto.Group;
 using Sphene.API.Dto.User;
 using Sphene.API.Dto.Files;
+using Sphene.API.Dto.Support;
 
 namespace Sphene.API.SignalR;
 
@@ -77,6 +78,10 @@ public interface ISpheneHub
 
     // Pushed when an announcement is edited or deleted · clients invalidate their cache
     Task Client_AnnouncementsChanged();
+
+    /// <summary>Pushed to online administrators when a user submitted a support
+    /// report. Carries queue metadata only - never reporter identity or payload.</summary>
+    Task Client_AdminSupportReportCreated(SupportReportSummaryDto dto);
 
     // Pushed to syncshell members when community content changed · clients invalidate the affected shell's cache
     Task Client_CommunityChanged(CommunityChangedDto dto);
@@ -246,6 +251,13 @@ public interface ISpheneHub
     Task<long?> AdminCreateAnnouncement(AnnouncementUpsertDto dto);
     Task<bool> AdminUpdateAnnouncement(AnnouncementUpsertDto dto);
     Task<bool> AdminDeleteAnnouncement(long id);
+
+    // Support diagnostics reports: users submit a bounded, privacy-redacted
+    // gzip package; only server administrators can list/fetch/manage it.
+    Task<SupportReportSubmitResultDto> UserSubmitSupportReport(SupportReportSubmitDto dto);
+    Task<List<SupportReportSummaryDto>> AdminGetSupportReports(int skip = 0, int take = 25, bool includeReviewed = true);
+    Task<SupportReportDetailDto?> AdminGetSupportReport(long id);
+    Task<bool> AdminSetSupportReportStatus(long id, SupportReportStatus status);
 
     // Pushed to a recipient when a durable notification was created for them
     Task Client_UserNotification(UserNotificationDto dto);

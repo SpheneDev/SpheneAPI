@@ -6,6 +6,7 @@ using Sphene.API.Dto.CharaData;
 using Sphene.API.Dto.Group;
 using Sphene.API.Dto.User;
 using Sphene.API.Dto.Files;
+using Sphene.API.Dto.Support;
 
 namespace Sphene.API.SignalR;
 
@@ -84,6 +85,7 @@ public interface ISpheneHubClient : ISpheneHub
 
     void OnAnnouncementPublished(Action<AnnouncementDto> act);
     void OnAnnouncementsChanged(Action act);
+    void OnAdminSupportReportCreated(Action<SupportReportSummaryDto> act);
     void OnCommunityChanged(Action<CommunityChangedDto> act);
     void OnUserNotification(Action<UserNotificationDto> act);
 }
