@@ -82,6 +82,7 @@ public interface ISpheneHub
     /// <summary>Pushed to online administrators when a user submitted a support
     /// report. Carries queue metadata only - never reporter identity or payload.</summary>
     Task Client_AdminSupportReportCreated(SupportReportSummaryDto dto);
+    Task Client_AdminSupportReportDeleted(SupportReportDeletedDto dto);
 
     // Pushed to syncshell members when community content changed · clients invalidate the affected shell's cache
     Task Client_CommunityChanged(CommunityChangedDto dto);
@@ -258,6 +259,7 @@ public interface ISpheneHub
     Task<List<SupportReportSummaryDto>> AdminGetSupportReports(int skip = 0, int take = 25, bool includeReviewed = true);
     Task<SupportReportDetailDto?> AdminGetSupportReport(long id);
     Task<bool> AdminSetSupportReportStatus(long id, SupportReportStatus status);
+    Task<bool> AdminDeleteSupportReport(long id);
 
     // Pushed to a recipient when a durable notification was created for them
     Task Client_UserNotification(UserNotificationDto dto);

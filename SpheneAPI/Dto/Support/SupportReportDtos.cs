@@ -26,6 +26,10 @@ public record SupportReportSubmitDto(
 [MessagePackObject(keyAsPropertyName: true)]
 public record SupportReportSubmitResultDto(bool Accepted, string? Error, long? ReportId, string? ReferenceCode);
 
+/// <summary>Admin queue deletion notice · metadata only, never payload or reporter identity.</summary>
+[MessagePackObject(keyAsPropertyName: true)]
+public record SupportReportDeletedDto(long Id, string ReferenceCode);
+
 /// <summary>Admin queue row. Reporter identity is deliberately absent - the
 /// reference code is the only user-facing correlation handle.</summary>
 [MessagePackObject(keyAsPropertyName: true)]

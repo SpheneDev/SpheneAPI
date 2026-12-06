@@ -86,6 +86,7 @@ public interface ISpheneHubClient : ISpheneHub
     void OnAnnouncementPublished(Action<AnnouncementDto> act);
     void OnAnnouncementsChanged(Action act);
     void OnAdminSupportReportCreated(Action<SupportReportSummaryDto> act);
+    void OnAdminSupportReportDeleted(Action<SupportReportDeletedDto> act);
     void OnCommunityChanged(Action<CommunityChangedDto> act);
     void OnUserNotification(Action<UserNotificationDto> act);
 }
