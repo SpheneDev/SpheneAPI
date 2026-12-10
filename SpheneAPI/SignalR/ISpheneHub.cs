@@ -12,7 +12,7 @@ namespace Sphene.API.SignalR;
 
 public interface ISpheneHub
 {
-    const int ApiVersion = 33;
+    const int ApiVersion = 34;
     const string Path = "/sphene";
 
     Task<bool> CheckClientHealth();
