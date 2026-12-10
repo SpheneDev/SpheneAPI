@@ -11,7 +11,10 @@ public record GroupFullInfoDto(GroupData Group, UserData Owner, GroupPermissions
     /// <summary>uid → <see cref="UserData"/> identities for every uid the
     /// privileged roster and staff assignments reference - carries Alias and
     /// DisplayName so surfaces render names, never raw uids.</summary>
-    Dictionary<string, UserData>? MemberIdentities = null) : GroupInfoDto(Group, Owner, GroupPermissions)
+    Dictionary<string, UserData>? MemberIdentities = null,
+    /// <summary>Custom staff-role projection for compact rosters - absent on
+    /// old servers; clients fall back to the generic staff marker.</summary>
+    SyncshellStaffStateDto? StaffState = null) : GroupInfoDto(Group, Owner, GroupPermissions)
 {
     public GroupUserPreferredPermissions GroupUserPermissions { get; set; } = GroupUserPermissions;
     public GroupPairUserInfo GroupUserInfo { get; set; } = GroupUserInfo;
@@ -21,4 +24,6 @@ public record GroupFullInfoDto(GroupData Group, UserData Owner, GroupPermissions
     public int MemberCount { get; set; } = MemberCount;
     /// <summary>Identity rows for roster/assignment uids - absent on old servers.</summary>
     public Dictionary<string, UserData>? MemberIdentities { get; set; } = MemberIdentities;
+    /// <summary>Custom staff roles and assignments for this shell.</summary>
+    public SyncshellStaffStateDto? StaffState { get; set; } = StaffState;
 }

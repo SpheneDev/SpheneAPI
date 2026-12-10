@@ -22,5 +22,10 @@ public record CommunityChangedDto(
     /// of guessing. Null on comment-level reactions (no feed row exists for
     /// them) and on pushes from older servers.</summary>
     int? ReactionTargetKind = null,
-    long? ReactionTargetId = null
+    long? ReactionTargetId = null,
+    /// <summary>Authoritative replacement for the shell's custom staff-role
+    /// projection. Populated for Section=Staff pushes so compact rosters can
+    /// update without refetching every group; null on older servers and for
+    /// unrelated community changes.</summary>
+    SyncshellStaffStateDto? StaffState = null
 );
