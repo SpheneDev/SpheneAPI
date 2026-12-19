@@ -28,6 +28,16 @@ public record SyncshellGalleryImageDto(
 );
 
 /// <summary>
+/// Single-image read - the viewer uses this to upgrade a feed thumbnail
+/// to the canonical full-resolution gallery row on demand.
+/// </summary>
+[MessagePackObject(keyAsPropertyName: true)]
+public record SyncshellGalleryImageRequestDto(
+    GroupData Group,
+    long ImageId
+) : GroupDto(Group);
+
+/// <summary>
 /// Gallery like toggle - the request carries group + image id (Liked/Count
 /// ignored), the response returns the resulting state for that image.
 /// </summary>

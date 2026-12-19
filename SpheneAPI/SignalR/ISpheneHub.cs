@@ -325,6 +325,11 @@ public interface ISpheneHub
     // Null when the caller has no eligible future event.
     Task<SyncshellCommunityFeedItemDto?> GroupGetNextCommunityEvent();
 
+    /// <summary>Single visibility-checked gallery image read. Feed rows only
+    /// carry compact thumbnails, so image viewers use this to resolve the
+    /// canonical full-resolution payload on demand.</summary>
+    Task<SyncshellGalleryImageDto?> GroupGetCommunityGalleryImage(SyncshellGalleryImageRequestDto dto);
+
     // GroupGetCommunityProfile is deliberately name-invoked like
     // GroupGetCommunity - a slim profile read for list/card surfaces.
 
