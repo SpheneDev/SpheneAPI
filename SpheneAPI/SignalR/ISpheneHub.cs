@@ -68,6 +68,7 @@ public interface ISpheneHub
     Task Client_UserGposeStateUpdate(Sphene.API.Dto.User.UserGposeStateDto dto);
 
     Task Client_UserReceiveBypassEmote(BypassEmoteUpdateDto dto);
+    Task Client_UserReceiveEmoteState(EmoteStateUpdateDto dto);
     Task Client_UserCharacterDataRefreshRequested(UserData requester);
 
     // Supporter status update pushed by server
