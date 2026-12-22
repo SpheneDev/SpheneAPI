@@ -38,6 +38,19 @@ public class CharacterData
     public string PetNamesData { get; set; } = string.Empty;
     public bool HasBypassEmote { get; set; } = false;
 
+    /// <summary>
+    /// Companion/Mount sheet row id of the minion or mount the MinionOrMount fragments
+    /// were captured from. 0 means the sender cannot attribute the data to a type
+    /// (legacy clients) - receivers must fall back to heuristic correlation for those.
+    /// </summary>
+    public uint MinionOrMountTypeId { get; set; } = 0;
+
+    /// <summary>
+    /// True when <see cref="MinionOrMountTypeId"/> refers to a Mount sheet row,
+    /// false when it refers to a Companion sheet row. Meaningless when the id is 0.
+    /// </summary>
+    public bool MinionOrMountIsMount { get; set; } = false;
+
     private static string ComputeHash(object data)
     {
         var json = JsonSerializer.Serialize(data);
