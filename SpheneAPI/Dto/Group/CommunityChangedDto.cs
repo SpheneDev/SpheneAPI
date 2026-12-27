@@ -3,29 +3,17 @@ using MessagePack;
 
 namespace Sphene.API.Dto.Group;
 
-/// <summary>
-/// Pushed to syncshell members when community content changed · Section null
-/// means the whole page (profile/static update), ContentId carries the
-/// affected row for section-scoped changes.
-/// </summary>
+/// <summary>Pushed when community content changed. Section null = whole page; ContentId carries the affected row.</summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record CommunityChangedDto(
     GroupData Group,
     SyncshellCommunitySection? Section,
     long? ContentId,
-    /// <summary>The change is a reaction toggle only - counts/summaries move,
-    /// no content. Feeds patch reactions locally and threads reload summaries
-    /// lazily, so neither needs a wholesale invalidation for these.</summary>
+    /// <summary>Reaction-toggle-only change: counts move, no content. Feeds patch locally, threads reload lazily - no wholesale invalidation.</summary>
     bool ReactionsOnly = false,
-    /// <summary>For <see cref="ReactionsOnly"/> pushes: the reaction target
-    /// kind/id pair, so clients can refetch just that item's summary instead
-    /// of guessing. Null on comment-level reactions (no feed row exists for
-    /// them) and on pushes from older servers.</summary>
+    /// <summary>Reaction target kind/id for <see cref="ReactionsOnly"/> pushes; null on comment-level reactions and old servers.</summary>
     int? ReactionTargetKind = null,
     long? ReactionTargetId = null,
-    /// <summary>Authoritative replacement for the shell's custom staff-role
-    /// projection. Populated for Section=Staff pushes so compact rosters can
-    /// update without refetching every group; null on older servers and for
-    /// unrelated community changes.</summary>
+    /// <summary>Authoritative staff-role projection, populated for Section=Staff pushes; null otherwise.</summary>
     SyncshellStaffStateDto? StaffState = null
 );

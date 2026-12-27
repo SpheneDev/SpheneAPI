@@ -45,9 +45,7 @@ public record SyncshellEventDto(
     /// <summary>Optional structured travel destination - additive; null on
     /// older payloads and on events without one.</summary>
     EventDestinationDto? Destination = null,
-    /// <summary>Identity projection of <see cref="OrganizerUids"/> (same
-    /// order, first = creator) - additive; null on older payloads. UI renders
-    /// names from this and never falls back to the raw UID.</summary>
+    /// <summary>Identity projection of <see cref="OrganizerUids"/> (same order, first = creator) - additive, null on older payloads.</summary>
     List<UserData>? OrganizerUsers = null,
     /// <summary>16:9 preview image (800×450) for list/card contexts -
     /// media-store hash; null falls back to the banner image.</summary>
@@ -80,9 +78,10 @@ public record SyncshellEventUpdateDto(
     List<int>? Reminders = null,
     /// <summary>Edit an exception occurrence instead of the series (staff/organizer).</summary>
     DateTime? OccurrenceStartUtc = null,
-    /// <summary>Optional structured destination write - validated server-side;
-    /// on occurrence edits <see cref="Sphene.API.Data.Enum.EventDestinationKind.None"/>
-    /// explicitly clears the destination for that date.</summary>
+    /// <summary>
+    /// Optional destination write, server-validated;
+    /// <see cref="Sphene.API.Data.Enum.EventDestinationKind.None"/> on occurrence edits clears that date's destination.
+    /// </summary>
     EventDestinationDto? Destination = null,
     /// <summary>16:9 preview image for list/card contexts - media-store hash
     /// only; additive, null keeps <see cref="ImageMediaHash"/> as the card image.</summary>

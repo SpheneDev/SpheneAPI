@@ -4,10 +4,7 @@ using MessagePack;
 
 namespace Sphene.API.Dto.Group;
 
-/// <summary>
-/// Per-syncshell publishing policy - which publish mode applies per content
-/// kind and which staff bits bypass the review queue.
-/// </summary>
+/// <summary>Per-syncshell publishing policy - which publish mode applies per content kind and which staff bits bypass the review queue.</summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record SyncshellPublishingPolicyDto(
     GroupData Group,
@@ -19,9 +16,10 @@ public record SyncshellPublishingPolicyDto(
     /// <summary>Schema version inside the stored JSON · unknown versions fall
     /// back to safe defaults server-side.</summary>
     int Version = 2,
-    /// <summary>Publish mode for member-created events - defaults to
-    /// <see cref="SyncshellPublishMode.StaffOnly"/> which preserves the
-    /// pre-Phase-3 staff-only event creation.</summary>
+    /// <summary>
+    /// Publish mode for member-created events -
+    /// defaults to <see cref="SyncshellPublishMode.StaffOnly"/> which preserves the pre-Phase-3 staff-only event creation.
+    /// </summary>
     SyncshellPublishMode EventsMode = SyncshellPublishMode.StaffOnly,
     /// <summary>Per-shell comment write policy - defaults to Open (members may comment).</summary>
     CommunityCommentsMode CommentsMode = CommunityCommentsMode.Open

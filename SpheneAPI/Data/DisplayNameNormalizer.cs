@@ -2,10 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace Sphene.API.Data;
 
-/// <summary>
-/// Shared display-name normalization for client-side optimistic state and
-/// server-side authoritative storage.
-/// </summary>
+/// <summary>Shared display-name normalization for client-side optimistic state and server-side authoritative storage.</summary>
 public static class DisplayNameNormalizer
 {
     private static readonly Regex _controlCharsRegex = new(@"\p{C}+",

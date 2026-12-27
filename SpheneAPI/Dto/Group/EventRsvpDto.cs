@@ -3,10 +3,10 @@ using MessagePack;
 
 namespace Sphene.API.Dto.Group;
 
-/// <summary>RSVP write - <see cref="Status"/> is a
-/// <see cref="Sphene.API.Data.Enum.EventRsvpStatus"/> int; the server may
-/// coerce Attending → Waitlist at capacity. <see cref="Remove"/> deletes the
-/// participant row (staff or self-withdrawal).</summary>
+/// <summary>
+/// RSVP write. <see cref="Status"/> is an EventRsvpStatus int - the server may coerce Attending to Waitlist at capacity;
+/// <see cref="Remove"/> deletes the row.
+/// </summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record EventRsvpDto(
     GroupData Group,
@@ -27,9 +27,7 @@ public record EventParticipantDto(
     int? WaitlistPosition,
     string? Note,
     DateTime UpdatedAt,
-    /// <summary>Identity projection (alias/display name) - additive; null on
-    /// older payloads. UI renders <see cref="UserData.PreferredName"/> and
-    /// never falls back to the raw UID.</summary>
+    /// <summary>Identity projection (alias/display name) - additive, null on older payloads. UI renders <see cref="UserData.PreferredName"/>.</summary>
     UserData? User = null
 );
 
@@ -68,10 +66,10 @@ public record SyncshellEventOccurrenceDto(
     /// <summary>Resolved structured destination for this occurrence - series
     /// destination unless an exception overrides or clears it.</summary>
     EventDestinationDto? Destination = null,
-    /// <summary>Raw exception destination - null = inherit the series, a
-    /// <see cref="Sphene.API.Data.Enum.EventDestinationKind.None"/> DTO =
-    /// explicitly cleared, anything else = this date's override. Editors use
-    /// this to seed the scope; viewers only need <see cref="Destination"/>.</summary>
+    /// <summary>
+    /// Raw exception destination: null = inherit series,
+    /// <see cref="Sphene.API.Data.Enum.EventDestinationKind.None"/> DTO = explicitly cleared, else = date override.
+    /// </summary>
     EventDestinationDto? DestinationOverride = null
 );
 
@@ -98,8 +96,9 @@ public record SyncshellEventExceptionDto(
     string? Description = null,
     /// <summary>Delete the exception instead of upserting it.</summary>
     bool Remove = false,
-    /// <summary>Occurrence destination override - null inherits the series;
-    /// <see cref="Sphene.API.Data.Enum.EventDestinationKind.None"/> explicitly
-    /// clears it for this date; otherwise replaces it (validated server-side).</summary>
+    /// <summary>
+    /// Occurrence destination override - null inherits, <see cref="Sphene.API.Data.Enum.EventDestinationKind.None"/> clears,
+    /// otherwise replaces (validated server-side).
+    /// </summary>
     EventDestinationDto? Destination = null
 ) : GroupDto(Group);

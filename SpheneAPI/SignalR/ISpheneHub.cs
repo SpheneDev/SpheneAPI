@@ -141,40 +141,35 @@ public interface ISpheneHub
     Task UserSendChatMessage(UserDto recipient, string message);
     Task<List<ChatMessageDto>> UserGetChatHistory(UserDto other, int skip = 0, int take = 50);
     Task UserMarkChatRead(UserDto other);
-    /// <summary>Marks every incoming message from <paramref name="other"/> as
-    /// delivered to this device/account - sent when the client receives or
-    /// fetches rows, before they are opened. Read implies delivered.</summary>
+    /// <summary>
+    /// Marks all incoming messages from <paramref name="other"/> as delivered - sent on receive/fetch, before opening.
+    /// Read implies delivered.
+    /// </summary>
     Task UserMarkChatDelivered(UserDto other);
-    /// <summary>Unread incoming counts per conversation (paired and
-    /// unblocked senders only). Lets a connecting client surface offline
-    /// messages without opening every conversation.</summary>
+    /// <summary>Unread incoming counts per conversation (paired, unblocked senders) for surfacing offline messages on connect.</summary>
     Task<List<ChatUnreadDto>> UserGetChatUnread();
 
     /// <summary>Registers/renews the caller's device E2EE public key.
     /// publicKey is the 65-byte uncompressed P-256 point.</summary>
     Task UserPublishChatDeviceKey(string deviceId, byte[] publicKey);
-    /// <summary>Revokes one of the caller's own device keys; new messages can
-    /// no longer be addressed to it (existing ciphertext stays readable for
-    /// that device's private key holder).</summary>
+    /// <summary>Revokes one of the caller's device keys; new messages cannot address it, existing ciphertext stays readable.</summary>
     Task UserRevokeChatDeviceKey(string deviceId);
     /// <summary>Active device keys for the caller plus paired, unblocked UIDs.</summary>
     Task<List<ChatDeviceKeyDto>> UserGetChatDeviceKeys(List<string> uids);
-    /// <summary>Sends a sealed message. Copies must address exactly the active
-    /// devices of sender and recipient; the server never sees plaintext.
-    /// <paramref name="sentAtUtc"/> is the sender's timestamp bound into the
-    /// ciphertext's authenticated metadata - stored verbatim so recipients
-    /// can verify it (server tolerates small clock skew).</summary>
+    /// <summary>
+    /// Sends a sealed message; copies must cover exactly the active devices of sender+recipient -
+    /// the server never sees plaintext. <paramref name="sentAtUtc"/> is bound into the ciphertext AAD and stored verbatim.
+    /// </summary>
     Task UserSendSealedChatMessage(UserDto recipient, Guid messageId,
         List<ChatCipherCopyDto> copies, DateTime sentAtUtc);
     /// <summary>Atomically claims a still-plaintext history row and replaces it
     /// with sealed copies produced by the caller. Idempotent.</summary>
     Task<bool> UserMigrateChatMessage(Guid messageId, List<ChatCipherCopyDto> copies);
-    /// <summary>Compare-and-swap write of the caller's encrypted chat key
-    /// backup: applies only while <paramref name="expectedRevision"/> still
-    /// matches the stored revision (0 = create-only-when-absent). Opaque
-    /// ciphertext to the server - the wrap key is derived client-side from
-    /// the secret key, of which only a hash reaches the server. Conflicts
-    /// return the current revision and blob for a merge retry.</summary>
+    /// <summary>
+    /// CAS write of the caller's encrypted key backup:
+    /// applies only while <paramref name="expectedRevision"/> matches (0 = create-when-absent). Opaque ciphertext;
+    /// conflicts return current revision + blob for merge retry.
+    /// </summary>
     Task<ChatKeyBackupResult> UserPutChatKeyBackup(byte[] blob,
         long expectedRevision);
     /// <summary>The caller's encrypted chat key backup plus its server
@@ -188,22 +183,16 @@ public interface ISpheneHub
     /// <summary>Bounded public-profile search over Community-Hub-visible
     /// (opt-in) profiles - matches display name/alias, returns slim rows.</summary>
     Task<List<PublicProfileSummaryDto>> UserSearchPublicProfiles(PublicProfileSearchDto dto);
-    /// <summary>Slim public profile view (identity, avatar, banner, bio, tags,
-    /// public owned Chronicles). Null when the target is not publicly
-    /// available - private, blocked either direction, disabled, flagged.</summary>
+    /// <summary>Slim public profile view (identity, avatar, banner, bio, tags, public Chronicles); null = not publicly available.</summary>
     Task<PublicProfileDto?> UserGetPublicProfile(UserDto dto);
-    /// <summary>Immediate unilateral follow/unfollow of a public profile.
-    /// Idempotent; grants no pair/chat/sync rights. False = rejected
-    /// (self-follow or target not currently publicly visible).</summary>
+    /// <summary>Unilateral idempotent follow/unfollow of a public profile; grants no pair/chat/sync rights. False = rejected.</summary>
     Task<bool> UserSetProfileFollow(UserProfileFollowDto dto);
-    /// <summary>"Following" feed page - public Chronicles of followed,
-    /// currently public users. Same keyset cursor contract as the
-    /// community feed; the cursor is scoped to this query.</summary>
+    /// <summary>"Following" feed page - public Chronicles of followed users; same keyset-cursor contract as the community feed.</summary>
     Task<SyncshellCommunityFeedPageDto> UserGetFollowingFeed(FeedPageRequestDto dto);
-    /// <summary>"For You" digest - a server-ranked top-N slice across the
-    /// caller's community content and followed authors. Score = engagement
-    /// (reactions/comments/views) times recency decay; followed authors get
-    /// a boost. Ranked, not paged: <c>NextCursor</c> is always null.</summary>
+    /// <summary>
+    /// "For You" digest - server-ranked top-N across the caller's communities and followed authors (engagement x recency,
+    /// followed-author boost). Ranked, not paged.
+    /// </summary>
     Task<SyncshellCommunityFeedPageDto> UserGetForYouFeed(FeedPageRequestDto dto);
 
     /// <summary>Activates the one-time 24h supporter trial - idempotent for
@@ -254,8 +243,8 @@ public interface ISpheneHub
     Task<bool> AdminUpdateAnnouncement(AnnouncementUpsertDto dto);
     Task<bool> AdminDeleteAnnouncement(long id);
 
-    // Support diagnostics reports: users submit a bounded, privacy-redacted
-    // gzip package; only server administrators can list/fetch/manage it.
+    // Support diagnostics reports:
+    // users submit a bounded, privacy-redacted gzip package. Only server administrators can list/fetch/manage it.
     Task<SupportReportSubmitResultDto> UserSubmitSupportReport(SupportReportSubmitDto dto);
     Task<List<SupportReportSummaryDto>> AdminGetSupportReports(int skip = 0, int take = 25, bool includeReviewed = true);
     Task<SupportReportDetailDto?> AdminGetSupportReport(long id);
@@ -311,24 +300,22 @@ public interface ISpheneHub
     // Phase 4 - user-facing notification mute controls
     Task<bool> UserSetNotificationMutes(long disabledKindsMask);
 
-    /// <summary>Marks one Chronicle as seen by the caller - deduplicated per
-    /// (post, viewer), self-views and posts outside the caller's visibility
-    /// scope never count.</summary>
+    /// <summary>
+    /// Marks one Chronicle as seen by the caller - deduplicated per (post, viewer),
+    /// self-views and posts outside the caller's visibility scope never count.
+    /// </summary>
     Task UserMarkBlogPostViewed(long postId);
 
-    // Phase 5 - community experience: keyset-paged feed v2 (opaque cursor).
-    // GroupGetCommunityFeed was already callable by name since v1.1.29;
-    // v39 formalizes it in the interface (no wire change).
+    // Phase 5 - community experience:
+    // keyset-paged feed v2 (opaque cursor). GroupGetCommunityFeed was already callable by name since v1.1.29 -
+    // v39 formalizes it (no wire change).
     Task<SyncshellCommunityFeedDto> GroupGetCommunityFeed();
     Task<SyncshellCommunityFeedPageDto> GroupGetCommunityFeedPage(FeedPageRequestDto dto);
-    // Earliest eligible upcoming community event for the "Upcoming event"
-    // highlight tile - resolved server-side so feed paging can't hide it.
-    // Null when the caller has no eligible future event.
+    // Earliest eligible upcoming community event for the "Upcoming event" highlight tile -
+    // resolved server-side so feed paging can't hide it. Null when no eligible future event exists.
     Task<SyncshellCommunityFeedItemDto?> GroupGetNextCommunityEvent();
 
-    /// <summary>Single visibility-checked gallery image read. Feed rows only
-    /// carry compact thumbnails, so image viewers use this to resolve the
-    /// canonical full-resolution payload on demand.</summary>
+    /// <summary>Visibility-checked full-resolution gallery image read - viewers resolve the canonical payload on demand.</summary>
     Task<SyncshellGalleryImageDto?> GroupGetCommunityGalleryImage(SyncshellGalleryImageRequestDto dto);
 
     // GroupGetCommunityProfile is deliberately name-invoked like
@@ -337,9 +324,8 @@ public interface ISpheneHub
     // Phase 5 - read path for the v38 mute setter
     Task<long> UserGetNotificationMutes();
 
-    // Phase 5 - profile activity tab: narrow target-uid request; the server
-    // loads the profile, gates ProfileVisibility + UserBlock (both ways) and
-    // applies per-target ACL to every row. Inaccessible profile and empty
-    // activity degrade to the same empty page - no existence disclosure.
+    // Phase 5 - profile activity tab: the server loads the profile,
+    // gates ProfileVisibility + UserBlock both ways and applies per-target ACL -
+    // inaccessible profile and empty activity share the same empty page, no existence disclosure.
     Task<SyncshellCommunityFeedPageDto> UserGetProfileActivity(string targetUid, FeedPageRequestDto dto);
 }

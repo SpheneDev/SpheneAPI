@@ -1,11 +1,6 @@
 namespace Sphene.API.Data.Enum;
 
-/// <summary>
-/// Category of a durable user notification. Producers for the community
-/// kinds land with their phases (membership P1, mentions/comments P2/P4,
-/// events P3, reactions P4); <see cref="System"/> exists for service
-/// notices today. Values are stable - never reorder.
-/// </summary>
+/// <summary>Category of a durable notification; <see cref="System"/> is for service notices. Values are stable - never reorder.</summary>
 public enum UserNotificationKind
 {
     System = 0,

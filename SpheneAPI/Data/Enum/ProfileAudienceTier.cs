@@ -1,11 +1,8 @@
 namespace Sphene.API.Data.Enum;
 
 /// <summary>
-/// Per-section audience tier of a user profile - derived from two parallel
-/// bitmasks at <see cref="ProfileVisibility"/> flag positions:
-/// <c>ProfileVisibility</c> bit set = Private (nobody else),
-/// <c>ProfileAudience</c> bit set = Everyone (signed-in strangers),
-/// neither = Friends only. Private always wins.
+/// Per-section audience tier derived from the parallel bitmasks at <see cref="ProfileVisibility"/> positions:
+/// ProfileVisibility bit = Private, ProfileAudience bit = Everyone, neither = Friends. Private wins.
 /// </summary>
 public enum ProfileAudienceTier
 {
@@ -21,9 +18,7 @@ public enum ProfileAudienceTier
 /// rules drive server-side filtering and the client-side editor.</summary>
 public static class ProfileAudience
 {
-    /// <summary>Every section open to signed-in strangers - the default for
-    /// newly created profiles, matching the historic opt-in behavior where
-    /// "public" meant "everything not hidden".</summary>
+    /// <summary>Every section open to signed-in strangers - the default for new profiles.</summary>
     public const int AllSections = 0xFF;
 
     public static ProfileAudienceTier GetTier(int visibility, int audience,
@@ -32,9 +27,10 @@ public static class ProfileAudience
             : (audience & (int)flag) != 0 ? ProfileAudienceTier.Everyone
             : ProfileAudienceTier.FriendsOnly;
 
-    /// <summary>Writes a tier into both masks at once - Private sets the
-    /// hide bit and clears the public bit, Everyone does the inverse and
-    /// Friends clears both.</summary>
+    /// <summary>
+    /// Writes a tier into both masks at once - Private sets the hide bit and clears the public bit,
+    /// Everyone does the inverse and Friends clears both.
+    /// </summary>
     public static void ApplyTier(ref int visibility, ref int audience,
         ProfileVisibility flag, ProfileAudienceTier tier)
     {

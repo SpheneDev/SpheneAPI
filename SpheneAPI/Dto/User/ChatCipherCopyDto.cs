@@ -3,12 +3,8 @@ using MessagePack;
 namespace Sphene.API.Dto.User;
 
 /// <summary>
-/// One device-addressed copy of a sealed chat message. The envelope blob is
-/// opaque to the server (HPKE v1: version byte || DHKEM enc || AEAD ct||tag);
-/// metadata stays visible so the server can route, authorize and filter the
-/// copy and so the recipient can pick the right key material to open it.
-/// SealerPublicKey is pinned server-side to the key the sealer had published
-/// when the message was accepted.
+/// One device-addressed copy of a sealed message (HPKE v1: version || enc || ct||tag). Opaque to the server;
+/// metadata stays visible for routing. SealerPublicKey is pinned to the key published at accept time.
 /// </summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record ChatCipherCopyDto

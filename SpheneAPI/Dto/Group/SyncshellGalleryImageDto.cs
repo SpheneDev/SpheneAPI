@@ -27,10 +27,7 @@ public record SyncshellGalleryImageDto(
     string? ImageMediaHash = null
 );
 
-/// <summary>
-/// Single-image read - the viewer uses this to upgrade a feed thumbnail
-/// to the canonical full-resolution gallery row on demand.
-/// </summary>
+/// <summary>Single-image read - the viewer uses this to upgrade a feed thumbnail to the canonical full-resolution gallery row on demand.</summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record SyncshellGalleryImageRequestDto(
     GroupData Group,
@@ -38,8 +35,8 @@ public record SyncshellGalleryImageRequestDto(
 ) : GroupDto(Group);
 
 /// <summary>
-/// Gallery like toggle - the request carries group + image id (Liked/Count
-/// ignored), the response returns the resulting state for that image.
+/// Gallery like toggle - the request carries group + image id (Liked/Count ignored),
+/// the response returns the resulting state for that image.
 /// </summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record SyncshellGalleryImageLikeDto(
@@ -50,10 +47,8 @@ public record SyncshellGalleryImageLikeDto(
 ) : GroupDto(Group);
 
 /// <summary>
-/// Image write - <paramref name="ImageBase64"/> travels only on upload.
-/// <paramref name="Audience"/>/<paramref name="AllowedUids"/> are null for
-/// keep-current updates (e.g. album assignment) so partial callers cannot
-/// wipe a configured audience.
+/// Image write. <paramref name="ImageBase64"/> only on upload;
+/// <paramref name="Audience"/>/<paramref name="AllowedUids"/> null = keep current.
 /// </summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record SyncshellGalleryImageUpdateDto(

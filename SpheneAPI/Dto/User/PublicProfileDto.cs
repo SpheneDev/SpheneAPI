@@ -3,13 +3,9 @@ using MessagePack;
 namespace Sphene.API.Dto.User;
 
 /// <summary>
-/// The public Community-Hub view of a profile - deliberately narrower than
-/// <see cref="UserProfileDto"/>: display name/identity, avatar, banner, bio,
-/// tags and the publicly visible owned Chronicles, plus status message,
-/// links and gallery only when the owner set those sections to the
-/// Everyone audience tier. Row art, live location and syncshell data never
-/// ship. Field-level audience masks, NSFW and moderation state are already
-/// applied server-side; a null return means "not available".
+/// The public Community-Hub profile view - narrower than <see cref="UserProfileDto"/>: identity, avatar, banner, bio,
+/// tags, public Chronicles; status/links/gallery only at Everyone tier. Audience masks, NSFW and moderation pre-applied;
+/// null = unavailable.
 /// </summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record PublicProfileDto(

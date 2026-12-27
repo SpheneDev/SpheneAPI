@@ -52,9 +52,10 @@ public record SyncshellProfileUpdateDto(
     /// <summary>Hash-based media writes - take precedence over the base64 fields.</summary>
     string? BannerMediaHash = null,
     string? AvatarMediaHash = null,
-    /// <summary>Explicit "no banner/avatar" intent - lets the server clear a
-    /// stored media hash that a bare null can't express (older clients just
-    /// don't model the field).</summary>
+    /// <summary>
+    /// Explicit "no banner/avatar" intent -
+    /// lets the server clear a stored media hash that a bare null can't express (older clients just don't model the field).
+    /// </summary>
     bool ClearBanner = false,
     bool ClearAvatar = false
 ) : GroupDto(Group);

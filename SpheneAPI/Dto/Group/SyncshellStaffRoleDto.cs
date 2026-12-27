@@ -5,9 +5,8 @@ using MessagePack;
 namespace Sphene.API.Dto.Group;
 
 /// <summary>
-/// A custom staff job on a syncshell community (Owner, Moderator, Barkeeper,
-/// Photographer, ...) - shown as the affiliation on staff rows and carrying the
-/// capability flags in <see cref="SyncshellStaffRoleDto.Permissions"/>.
+/// A custom staff job on a community (Barkeeper, Photographer,
+/// ...) with capability flags in <see cref="SyncshellStaffRoleDto.Permissions"/>.
 /// </summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record SyncshellStaffRoleDto(
@@ -32,11 +31,7 @@ public record SyncshellStaffRoleUpdateDto(
     int SortOrder
 ) : GroupDto(Group);
 
-/// <summary>
-/// One member-role link. <paramref name="Id"/> is the assignment row id -
-/// ascending in grant order, so it doubles as the seniority tie-break when
-/// several members hold the same rank.
-/// </summary>
+/// <summary>One member-role link; <paramref name="Id"/> ascends in grant order - doubles as seniority tie-break.</summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record SyncshellStaffAssignmentDto(
     string UserUID,
@@ -45,10 +40,8 @@ public record SyncshellStaffAssignmentDto(
 );
 
 /// <summary>
-/// Sets a member's staff roles. When <paramref name="RoleIds"/> is non-null it
-/// replaces the member's complete role set (empty clears all). Otherwise the
-/// legacy single-role semantics apply: <paramref name="RoleId"/> selects the
-/// one role the member holds, null clears every assignment.
+/// Sets a member's staff roles. Non-null <paramref name="RoleIds"/> replaces the whole set (empty clears);
+/// otherwise legacy single-role via <paramref name="RoleId"/>.
 /// </summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record SyncshellStaffAssignmentUpdateDto(

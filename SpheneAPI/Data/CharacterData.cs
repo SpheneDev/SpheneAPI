@@ -39,9 +39,8 @@ public class CharacterData
     public bool HasBypassEmote { get; set; } = false;
 
     /// <summary>
-    /// Companion/Mount sheet row id of the minion or mount the MinionOrMount fragments
-    /// were captured from. 0 means the sender cannot attribute the data to a type
-    /// (legacy clients) - receivers must fall back to heuristic correlation for those.
+    /// Companion/Mount sheet row id the MinionOrMount fragments were captured from. 0 = unattributable (legacy senders);
+    /// receivers fall back to heuristic correlation.
     /// </summary>
     public uint MinionOrMountTypeId { get; set; } = 0;
 

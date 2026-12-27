@@ -11,11 +11,7 @@ public record SyncshellCommunityLinkDto(
     string? Icon
 );
 
-/// <summary>
-/// Aggregate read model for a syncshell community page: the profile identity plus
-/// static blocks (rules, links, section visibility) and the typed content feeds
-/// (news, events, gallery) fetched in one call.
-/// </summary>
+/// <summary>Aggregate read model for a community page: identity, static blocks and typed content feeds in one call.</summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record SyncshellCommunityDto(
     SyncshellProfileDto Profile,
@@ -33,24 +29,16 @@ public record SyncshellCommunityDto(
     /// <summary>Shell display alias - fills the name slot for viewers who have
     /// no <c>GroupFullInfoDto</c> (non-members, area-bound previews).</summary>
     string? GroupAlias = null,
-    /// <summary>Effective join policy for the preview's join CTA - server
-    /// resolves <c>InvitesEnabled=false</c> to <c>Closed</c>. Null on old
-    /// servers; clients fall back to a generic label.</summary>
+    /// <summary>Effective join policy for the preview join CTA (<c>InvitesEnabled=false</c> resolved to <c>Closed</c>). Null on old servers.</summary>
     SyncshellJoinPolicy? EffectiveJoinPolicy = null,
-    /// <summary>Published permanent community destination - populated only
-    /// when the shell published it and the viewer may see it, or always for
-    /// staff with page-management rights (draft included). Null otherwise.</summary>
+    /// <summary>Published permanent destination - only when the viewer may see it, or for staff (draft included). Null otherwise.</summary>
     EventDestinationDto? CommunityDestination = null,
     /// <summary>Whether a community destination is currently published -
     /// honest for every viewer; only staff see the unpublished draft.</summary>
     bool CommunityDestinationPublished = false,
-    /// <summary>Authoritative total member count (GroupPair rows) - identical
-    /// for every authorized viewer. -1 on old servers; clients fall back to
-    /// their local presence estimate.</summary>
+    /// <summary>Authoritative member count; -1 on old servers where clients fall back to local estimates.</summary>
     int MemberCount = -1,
-    /// <summary>Identity rows for every uid the aggregate references (staff
-    /// assignments, content authors, organizers) - Alias/DisplayName so
-    /// surfaces render names, never raw uids.</summary>
+    /// <summary>Identity rows for every referenced uid (staff, authors, organizers) - names, never raw uids.</summary>
     List<UserData>? MemberIdentities = null,
     /// <summary>Caller bookmarked the shell - the community page renders a
     /// Follow/Unfollow affordance off this flag.</summary>
@@ -58,10 +46,10 @@ public record SyncshellCommunityDto(
     /// <summary>Area-bound shell: join CTAs must read "in area only" - viewing
     /// stays open to everyone.</summary>
     bool IsAreaBound = false,
-    /// <summary>Members currently inside the bound area (live GroupPair
-    /// rows) as identity rows - name/avatar only, never appearance data.
-    /// Populated for members, staff and followers; null on anonymous
-    /// previews and non-area-bound shells.</summary>
+    /// <summary>
+    /// Members currently inside the bound area as identity rows (name/avatar only). Populated for members/staff/followers;
+    /// null on anonymous previews and non-bound shells.
+    /// </summary>
     List<UserData>? PresentMembers = null,
     /// <summary>How many users bookmarked this shell - rides with the
     /// shell's public stats (member count is already public).</summary>
@@ -98,20 +86,14 @@ public record SyncshellCommunityUpdateDto(
     /// <summary>Hash-based media writes - take precedence over the base64 fields.</summary>
     string? BannerMediaHash = null,
     string? AvatarMediaHash = null,
-    /// <summary>Explicit "no banner/avatar" intent - a plain null hash can't
-    /// be told apart from a client that doesn't model the field, so removal
-    /// needs its own signal to clear a stored media hash.</summary>
+    /// <summary>Explicit "no banner/avatar" intent - a plain null hash cannot be told from a client that does not model the field.</summary>
     bool ClearBanner = false,
     bool ClearAvatar = false
 ) : GroupDto(Group);
 
 /// <summary>
-/// Dedicated write for the permanent community location - kept off
-/// <see cref="SyncshellCommunityUpdateDto"/> so unrelated profile updates can
-/// never touch it. <paramref name="Destination"/>: null = keep the stored
-/// snapshot, <c>Kind.None</c> = clear it (also unpublishes), a valid
-/// <c>HousingAddress</c> = replace the snapshot. Public locations are not
-/// accepted here.
+/// Dedicated write for the permanent community location. <paramref name="Destination"/>: null = keep,
+/// <c>Kind.None</c> = clear+unpublish, valid HousingAddress = replace. Public locations rejected.
 /// </summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record SyncshellCommunityDestinationUpdateDto(

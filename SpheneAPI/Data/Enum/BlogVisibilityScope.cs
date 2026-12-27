@@ -1,8 +1,8 @@
 namespace Sphene.API.Data.Enum;
 
 /// <summary>
-/// Who may read a user profile blog post - layered under the profile's
-/// <c>ProfileVisibility.HideBlog</c> switch (that still wins outright).
+/// Who may read a user profile blog post -
+/// layered under the profile's <c>ProfileVisibility.HideBlog</c> switch (that still wins outright).
 /// </summary>
 public enum BlogVisibilityScope
 {

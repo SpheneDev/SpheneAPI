@@ -4,11 +4,7 @@ using MessagePack;
 
 namespace Sphene.API.Dto.User;
 
-/// <summary>
-/// One durable notification row for the inbox. ContentKind/ContentId are
-/// the generic link target ("event", "post", "comment", "application")
-/// resolved by the client when the row is opened.
-/// </summary>
+/// <summary>One durable inbox row; ContentKind/ContentId is the generic link target the client resolves on open.</summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record UserNotificationDto(
     long Id,

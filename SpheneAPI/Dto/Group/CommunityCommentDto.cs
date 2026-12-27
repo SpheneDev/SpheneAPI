@@ -91,9 +91,10 @@ public record ReactionSummaryDto(
     Dictionary<int, int> Counts,
     List<int> ViewerKinds,
     int TotalCount,
-    /// <summary>Counts keyed by emoji glyph - the post-migration reaction
-    /// identity. Null on older servers; clients fall back to translating
-    /// <see cref="Counts"/> through ReactionEmojiMap.</summary>
+    /// <summary>
+    /// Reaction counts keyed by emoji glyph. Null on old servers -
+    /// clients fall back to translating <see cref="Counts"/> via ReactionEmojiMap.
+    /// </summary>
     Dictionary<string, int>? EmojiCounts = null,
     /// <summary>The viewer's own reaction glyphs.</summary>
     List<string>? ViewerEmojis = null
@@ -111,15 +112,12 @@ public record ReactionSetDto(
     long? CommentTargetId = null,
     string? OwnerUid = null,
     GroupData? Group = null,
-    /// <summary>The reacted emoji glyph (e.g. a chat-picker pick). Null means
-    /// a legacy predefined kind write - the server translates it through
-    /// ReactionEmojiMap, so both paths land on the same row.</summary>
+    /// <summary>The reacted emoji glyph; null = legacy kind write the server translates via ReactionEmojiMap.</summary>
     string? Emoji = null,
-    /// <summary>Server-authoritative toggle: the direction is decided from
-    /// the stored row, ignoring <see cref="Set"/> - immune to whatever stale
-    /// viewer state the client computed its guess from. Older servers ignore
-    /// the flag and stay state-based, so the client still sends its best
-    /// guess in <see cref="Set"/> as the fallback.</summary>
+    /// <summary>
+    /// Server-authoritative toggle - direction decided from the stored row, ignoring <see cref="Set"/>.
+    /// Old servers stay state-based, so <see cref="Set"/> is still sent as fallback.
+    /// </summary>
     bool Toggle = false
 );
 
@@ -135,11 +133,10 @@ public record ReactionUsersRequestDto(
     GroupData? Group = null,
     /// <summary>Emoji-glyph filter - wins over <see cref="Kind"/> when set.</summary>
     string? Emoji = null,
-    /// <summary>Server-authoritative toggle: the direction is decided from
-    /// the stored row, ignoring <see cref="Set"/> - immune to whatever stale
-    /// viewer state the client computed its guess from. Older servers ignore
-    /// the flag and stay state-based, so the client still sends its best
-    /// guess in <see cref="Set"/> as the fallback.</summary>
+    /// <summary>
+    /// Server-authoritative toggle - direction decided from the stored row, ignoring <see cref="Set"/>.
+    /// Old servers stay state-based, so <see cref="Set"/> is still sent as fallback.
+    /// </summary>
     bool Toggle = false
 );
 
@@ -151,19 +148,12 @@ public record ReactionUsersDto(
     DateTime? NextCursor
 );
 
-/// <summary>Fine-grained reaction push for profile-owned content (blog posts
-/// and their comments). Group content rides CommunityChangedDto instead -
-/// this push exists so a reaction on a chronicle patches counts in place
-/// instead of invalidating the owner's whole profile. Reaches the owner's
-/// paired online viewers and the owner's own sessions - the same audience
-/// the coarse profile-update push had.</summary>
+/// <summary>Fine-grained reaction push for profile-owned content (blog posts/comments); reaches the owner's paired viewers and own sessions.</summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record UserReactionChangedDto(
     /// <summary>The content owner whose profile surfaces are affected.</summary>
     UserData Owner,
-    /// <summary>The thread host kind the reaction belongs to - the
-    /// CommentTargetKind ordinal, so clients map straight onto their thread
-    /// keys. Blog for everything owner-scoped today.</summary>
+    /// <summary>Thread host kind of the reaction (CommentTargetKind ordinal). Blog for owner-scoped content today.</summary>
     int HostKind,
     /// <summary>The thread host id (the blog post), even when the reaction
     /// hit a comment inside the thread - the host is what clients key on.</summary>

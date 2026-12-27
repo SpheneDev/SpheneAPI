@@ -3,9 +3,7 @@ using MessagePack;
 
 namespace Sphene.API.Dto.User;
 
-/// <summary>One link chip on a user's profile - same shape as the
-/// community-page link so the client renders both with one preset map.
-/// <paramref name="Icon"/> carries the brand preset key, null = custom.</summary>
+/// <summary>One profile link chip (same shape as the community-page link); <paramref name="Icon"/> = brand preset key, null = custom.</summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record UserProfileLinkDto(
     string Label,

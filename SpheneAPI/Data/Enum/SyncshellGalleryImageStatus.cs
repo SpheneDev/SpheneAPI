@@ -1,9 +1,8 @@
 namespace Sphene.API.Data.Enum;
 
 /// <summary>
-/// Publication state of a community gallery image. Staff uploads publish
-/// directly; member submissions (contests, event photographers) land in
-/// <see cref="PendingApproval"/> until a moderator accepts them.
+/// Publication state of a gallery image. Staff uploads publish directly;
+/// member submissions wait in <see cref="PendingApproval"/> for a moderator.
 /// </summary>
 public enum SyncshellGalleryImageStatus
 {

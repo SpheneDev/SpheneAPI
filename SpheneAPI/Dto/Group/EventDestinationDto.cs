@@ -4,12 +4,9 @@ using MessagePack;
 namespace Sphene.API.Dto.Group;
 
 /// <summary>
-/// A normalized, travel-ready residential housing address resolved from an
-/// <see cref="EventDestinationDto"/> of kind <see cref="EventDestinationKind.HousingAddress"/>.
-/// Ward is 1-based (1-30); Plot is 1-based (1-60, values &gt;30 being the
-/// subdivision side); <see cref="Room"/> is the apartment room number when
-/// <see cref="IsApartment"/> is set, otherwise an interior room number that
-/// travel providers may treat as display-only.
+/// Normalized residential housing address. Ward 1-30;
+/// Plot 1-60 (>30 = subdivision); <see cref="Room"/> is the apartment room or an interior room travel providers may treat
+/// as display-only.
 /// </summary>
 public readonly record struct HousingDestinationAddress(
     ResidentialDistrict District,
@@ -21,9 +18,8 @@ public readonly record struct HousingDestinationAddress(
     bool ApartmentSubdivision);
 
 /// <summary>
-/// Optional structured travel destination on a community event (or an
-/// occurrence exception). Stored server-side as a JSON snapshot - always
-/// validated through <see cref="EventDestinationValidator"/> before use.
+/// Optional structured travel destination on an event or occurrence; stored as JSON,
+/// always validated via <see cref="EventDestinationValidator"/>.
 /// </summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record EventDestinationDto
@@ -68,10 +64,8 @@ public record EventDestinationDto
 }
 
 /// <summary>
-/// Shared destination validation + normalization - used by the server when
-/// persisting and by the client before presenting or traveling. Never guesses
-/// missing values: unmapped districts, out-of-range fields and incomplete
-/// addresses fail closed.
+/// Shared destination validation + normalization for server persistence and client presentation.
+/// Unmapped or out-of-range input fails closed.
 /// </summary>
 public static class EventDestinationValidator
 {
@@ -83,9 +77,7 @@ public static class EventDestinationValidator
     public const int MaxRoom = 999;
     public const int MaxDisplayLabelLength = 200;
 
-    /// <summary>Returns the <see cref="ResidentialDistrict"/> for a housing
-    /// territory id, or <see cref="ResidentialDistrict.Unknown"/> for anything
-    /// else (non-housing territories, future districts not yet mapped).</summary>
+    /// <summary>Returns the <see cref="ResidentialDistrict"/> for a housing territory id, else <see cref="ResidentialDistrict.Unknown"/>.</summary>
     public static ResidentialDistrict DistrictFromTerritoryId(uint territoryId) => territoryId switch
     {
         339u => ResidentialDistrict.Mist,
@@ -97,10 +89,8 @@ public static class EventDestinationValidator
     };
 
     /// <summary>
-    /// Normalizes a destination for storage/use - returns null when the input
-    /// is null, has an undefined <see cref="EventDestinationDto.Kind"/>, or is
-    /// <see cref="EventDestinationKind.None"/>. Irrelevant fields are zeroed so
-    /// snapshots stay canonical; out-of-range required fields reject the DTO.
+    /// Normalizes a destination for storage: null/undefined/None input returns null; irrelevant fields zeroed;
+    /// out-of-range required fields reject.
     /// </summary>
     public static EventDestinationDto? Sanitize(EventDestinationDto? dto)
     {
@@ -165,8 +155,8 @@ public static class EventDestinationValidator
     }
 
     /// <summary>
-    /// Resolves a destination to a normalized <see cref="HousingDestinationAddress"/>
-    /// for travel adapters - false for non-housing kinds or invalid data.
+    /// Resolves a destination to a normalized <see cref="HousingDestinationAddress"/> for travel adapters -
+    /// false for non-housing kinds or invalid data.
     /// </summary>
     public static bool TryResolveHousingAddress(EventDestinationDto? dto,
         out HousingDestinationAddress address)

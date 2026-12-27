@@ -9,9 +9,7 @@ public enum SupportReportStatus
     Archived = 2,
 }
 
-/// <summary>Client-side support report upload. The payload is a gzip-compressed,
-/// already privacy-redacted JSON diagnostics package; the server stores it
-/// opaque and only validates size, format and integrity metadata.</summary>
+/// <summary>Support-report upload: a gzipped, pre-redacted diagnostics package the server stores opaque (size/format/integrity validated).</summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record SupportReportSubmitDto(
     int FormatVersion,

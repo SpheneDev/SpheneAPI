@@ -35,9 +35,7 @@ public record SyncshellNewsPostUpdateDto(
     bool IsPinned,
     DateTime? PublishedAt,
     bool IsDraft = false,
-    /// <summary>Requested intent - submit-for-review vs save-draft vs publish.
-    /// The server recomputes the effective status from policy + rights; the
-    /// client can never write a status directly.</summary>
+    /// <summary>Requested intent (submit/draft/publish); the server computes the effective status from policy + rights.</summary>
     int? StatusIntent = null,
     DateTime? ScheduledForUtc = null,
     List<string>? CoAuthorUids = null

@@ -1,9 +1,8 @@
 namespace Sphene.API.Data.Enum;
 
 /// <summary>
-/// RSVP state of a participant row. <see cref="Waitlist"/> is server-assigned
-/// only - clients can never write it directly; the hub coerces
-/// <see cref="Attending"/> into a waitlist slot when capacity is exhausted.
+/// RSVP state of a participant row. <see cref="Waitlist"/> is server-assigned only -
+/// the hub coerces <see cref="Attending"/> into it at capacity.
 /// </summary>
 public enum EventRsvpStatus
 {

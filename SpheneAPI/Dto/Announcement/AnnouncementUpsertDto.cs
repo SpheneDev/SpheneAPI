@@ -3,10 +3,8 @@ using MessagePack;
 namespace Sphene.API.Dto.Announcement;
 
 /// <summary>
-/// Write contract for announcements · <see cref="Id"/> = 0 creates a new row,
-/// otherwise the matching row is updated. Drafts never surface in
-/// <c>GetAnnouncements</c> and never push <c>Client_AnnouncementPublished</c>
-/// until they are first saved as published.
+/// Announcement write contract: <see cref="Id"/> = 0 creates, otherwise updates.
+/// Drafts surface nowhere and push nothing until first published.
 /// </summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record AnnouncementUpsertDto(long Id, string Title, string Summary, string Body,

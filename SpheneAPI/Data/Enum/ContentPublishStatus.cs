@@ -1,9 +1,8 @@
 namespace Sphene.API.Data.Enum;
 
 /// <summary>
-/// Shared publication state machine for community content (syncshell news,
-/// profile blog posts and future content kinds). Transitions are validated
-/// server-side by the PublishingService - clients never write this directly.
+/// Publication state machine for community content (news, blog posts). Server-validated via PublishingService -
+/// clients never write it.
 /// </summary>
 public enum ContentPublishStatus
 {

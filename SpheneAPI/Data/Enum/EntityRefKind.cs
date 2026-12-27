@@ -1,9 +1,6 @@
 namespace Sphene.API.Data.Enum;
 
-/// <summary>
-/// Kind of an entity reference token inside community markdown bodies.
-/// Parsed and resolved server-side with visibility checks.
-/// </summary>
+/// <summary>Kind of an entity reference token inside community markdown bodies. Parsed and resolved server-side with visibility checks.</summary>
 public enum EntityRefKind
 {
     /// <summary>Unparseable or unsupported token.</summary>

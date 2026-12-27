@@ -1,10 +1,6 @@
 namespace Sphene.API.Data.Enum;
 
-/// <summary>
-/// Per-job capability flags for syncshell staff roles. The owner implicitly
-/// holds all of them; moderators keep their built-in powers separately.
-/// <see cref="ManageRoles"/> is the one that lets non-owners delegate.
-/// </summary>
+/// <summary>Per-job capability flags for staff roles. The owner holds all implicitly; <see cref="ManageRoles"/> lets non-owners delegate.</summary>
 [Flags]
 public enum SyncshellStaffPermission : long
 {

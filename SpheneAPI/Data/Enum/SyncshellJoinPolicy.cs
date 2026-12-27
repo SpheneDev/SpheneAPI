@@ -1,11 +1,8 @@
 namespace Sphene.API.Data.Enum;
 
 /// <summary>
-/// How a syncshell accepts new members - per-shell setting on
-/// <c>Group.JoinPolicy</c>. <see cref="PasswordProtected"/> is the default so
-/// every existing shell keeps today's behavior after migration.
-/// <c>InvitesEnabled=false</c> on the group still forces the effective policy
-/// to <see cref="Closed"/> - legacy locked shells stay locked.
+/// How a syncshell accepts members (<c>Group.JoinPolicy</c>). <see cref="PasswordProtected"/> is the migration default;
+/// <c>InvitesEnabled=false</c> still forces <see cref="Closed"/>.
 /// </summary>
 public enum SyncshellJoinPolicy
 {

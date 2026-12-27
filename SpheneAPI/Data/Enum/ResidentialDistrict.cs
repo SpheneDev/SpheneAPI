@@ -1,10 +1,8 @@
 namespace Sphene.API.Data.Enum;
 
 /// <summary>
-/// FFXIV residential districts as a Sphene-side contract. Derived from the
-/// housing territory id stored in <c>LocationInfo.TerritoryId</c> /
-/// <see cref="Dto.Group.EventDestinationDto.DistrictTerritoryId"/> - never
-/// guessed: unmapped territories resolve to <see cref="Unknown"/> and fail closed.
+/// FFXIV residential districts as a Sphene-side contract, derived from <c>LocationInfo.TerritoryId</c>.
+/// Unmapped territories resolve to <see cref="Unknown"/> - fail closed, never guess.
 /// </summary>
 public enum ResidentialDistrict
 {

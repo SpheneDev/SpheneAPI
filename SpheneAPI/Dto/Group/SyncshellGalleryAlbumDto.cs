@@ -4,11 +4,7 @@ using MessagePack;
 
 namespace Sphene.API.Dto.Group;
 
-/// <summary>
-/// A named photo album on a syncshell community page. Albums can be linked to a
-/// community event (memories of a past or running event) and pick any uploaded
-/// gallery image as their cover.
-/// </summary>
+/// <summary>A named album on a community page; can link to an event (memories) and pick any gallery image as cover.</summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record SyncshellGalleryAlbumDto(
     long Id,
@@ -24,8 +20,8 @@ public record SyncshellGalleryAlbumDto(
 );
 
 /// <summary>
-/// Album write - <paramref name="Audience"/>/<paramref name="AllowedUids"/>
-/// are null for keep-current updates (rename, cover, reorder).
+/// Album write - <paramref name="Audience"/>/<paramref name="AllowedUids"/> are null for keep-current updates (rename,
+/// cover, reorder).
 /// </summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record SyncshellGalleryAlbumUpdateDto(

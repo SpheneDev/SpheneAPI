@@ -1,10 +1,9 @@
 namespace Sphene.API.Data.Enum;
 
 /// <summary>
-/// Structured, optional travel destination attached to a community event (or to
-/// one occurrence exception of a recurring series). On occurrence overrides,
-/// <see cref="None"/> doubles as the explicit "no structured destination for
-/// this date" sentinel - a missing override means "inherit the series".
+/// Optional structured travel destination on an event (or occurrence exception).
+/// On overrides <see cref="None"/> is the explicit "no destination for this date";
+/// a missing override inherits the series.
 /// </summary>
 public enum EventDestinationKind
 {

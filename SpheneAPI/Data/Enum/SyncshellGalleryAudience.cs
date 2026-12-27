@@ -1,10 +1,8 @@
 namespace Sphene.API.Data.Enum;
 
 /// <summary>
-/// Who may see a community gallery image or album. Staff (moderator/owner or
-/// any assigned staff role) always see everything; uploaders always see their
-/// own images. <see cref="SelectedMembers"/> additionally opens the item to the
-/// member UIDs carried in the DTO's AllowedUids list.
+/// Who may see a gallery image or album. Staff and uploaders always see everything/their own;
+/// <see cref="SelectedMembers"/> adds the DTO's AllowedUids.
 /// </summary>
 public enum SyncshellGalleryAudience
 {

@@ -17,16 +17,14 @@ public record SyncshellDirectoryEntryDto(
     string? BannerImageBase64,
     int MemberCount,
     DateTime UpdatedAt,
-    /// <summary>Server-resolved <see cref="SyncshellJoinPolicy"/> -
-    /// <c>InvitesEnabled=false</c> already folded to <see cref="SyncshellJoinPolicy.Closed"/>.
-    /// Cards render the join CTA from this one field; default <c>Closed</c>
-    /// keeps old-server listings from offering a join path they never had.</summary>
+    /// <summary>
+    /// Server-resolved <see cref="SyncshellJoinPolicy"/> (<c>InvitesEnabled=false</c> folded to <see
+    /// cref="SyncshellJoinPolicy.Closed"/>); cards render the join CTA from this.
+    /// </summary>
     SyncshellJoinPolicy EffectiveJoinPolicy = SyncshellJoinPolicy.Closed,
     /// <summary>True when the caller already belongs to the shell.</summary>
     bool CallerIsMember = false,
-    /// <summary>Content-addressed media hashes for banner/avatar - the card
-    /// resolves them through <c>community/media/{hash}</c>; null when the
-    /// shell still ships inline base64 media.</summary>
+    /// <summary>Content-addressed banner/avatar hashes resolved via <c>community/media/{hash}</c>; null when the shell ships inline base64.</summary>
     string? BannerMediaHash = null,
     string? AvatarMediaHash = null,
     /// <summary>Area-bound shell: viewing is open to everyone, but joining

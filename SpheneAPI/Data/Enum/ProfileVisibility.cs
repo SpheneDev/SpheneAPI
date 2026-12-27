@@ -1,8 +1,8 @@
 namespace Sphene.API.Data.Enum;
 
 /// <summary>
-/// Bitmask of profile sections hidden from paired users. Default 0 = fully
-/// visible, matching the behavior before per-section visibility existed.
+/// Bitmask of profile sections hidden from paired users. Default 0 = fully visible,
+/// matching the behavior before per-section visibility existed.
 /// </summary>
 [Flags]
 public enum ProfileVisibility : ushort
