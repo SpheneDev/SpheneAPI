@@ -28,4 +28,8 @@ public enum UserNotificationKind
     CommentModerated = 17,
     /// <summary>Reporter: their content report was resolved or dismissed.</summary>
     ReportOutcome = 18,
+    /// <summary>Author: published content was taken down by an administrator.</summary>
+    ContentTakenDown = 19,
+    /// <summary>Reporter: staff replied on their report's conversation thread.</summary>
+    ReportThreadReply = 20,
 }

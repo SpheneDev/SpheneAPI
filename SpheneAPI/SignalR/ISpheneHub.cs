@@ -85,6 +85,17 @@ public interface ISpheneHub
     Task Client_AdminSupportReportCreated(SupportReportSummaryDto dto);
     Task Client_AdminSupportReportDeleted(SupportReportDeletedDto dto);
 
+    /// <summary>Pushed to online administrators when a user files a content
+    /// report. Carries queue metadata + target snippet - evidence bytes are
+    /// fetched separately via AdminGetContentReportEvidence.</summary>
+    Task Client_AdminContentReportCreated(CommunityReportDto dto);
+    /// <summary>Pushed to the report's reporter when staff added a thread message
+    /// or the report state changed through staff action.</summary>
+    Task Client_ReportMessageAdded(ReportThreadMessageDto message);
+    /// <summary>Pushed to admins when a reporter posted on a report thread
+    /// (including reopen-on-reply).</summary>
+    Task Client_AdminReportMessageAdded(ReportThreadMessageDto message);
+
     // Pushed to syncshell members when community content changed · clients invalidate the affected shell's cache
     Task Client_CommunityChanged(CommunityChangedDto dto);
 
@@ -296,6 +307,24 @@ public interface ISpheneHub
     Task<bool> ResolveReport(ReportDecisionDto dto);
     Task<PlatformReportQueueDto> GetPlatformReportQueue();
     Task<bool> ResolvePlatformReport(ReportDecisionDto dto);
+
+    // Phase 6 - admin content-report queue (DevBridge admin console, IsAdmin only):
+    // global inbox across community + platform scopes with evidence fetch,
+    // cross-scope decisions and direct content actions on the reported target.
+    Task<AdminContentReportPageDto> AdminGetContentReports(AdminContentReportsRequestDto dto);
+    Task<ContentReportEvidenceDto?> AdminGetContentReportEvidence(long reportId);
+    Task<bool> AdminResolveContentReport(ReportDecisionDto dto);
+    Task<bool> AdminModerateReportTarget(AdminReportActionDto dto);
+    Task<List<ReportThreadMessageDto>> AdminGetReportThread(ReportThreadKind kind, long reportId);
+    Task<bool> AdminPostReportMessage(ReportMessagePostDto dto);
+
+    // Phase 7 - reporter-side inbox: unified own-report list across content +
+    // support reports, on-demand evidence re-fetch and the two-way conversation
+    // thread. A reporter reply on a closed report reopens it.
+    Task<MyReportPageDto> UserGetMyReports(int skip = 0, int take = 50);
+    Task<ContentReportEvidenceDto?> UserGetMyReportEvidence(long reportId);
+    Task<List<ReportThreadMessageDto>> UserGetReportThread(ReportThreadKind kind, long reportId);
+    Task<bool> UserPostReportMessage(ReportMessagePostDto dto);
 
     // Phase 4 - user-facing notification mute controls
     Task<bool> UserSetNotificationMutes(long disabledKindsMask);
