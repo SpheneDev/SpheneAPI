@@ -17,20 +17,19 @@ public record ReportCreateDto(
     string? TargetUid = null,
     /// <summary>ChatMessage reports - the reported chat_messages row id.</summary>
     Guid? TargetMessageId = null,
-    /// <summary>Optional reporter-attached evidence (WebP/PNG, base64) - a second,
-    /// manually chosen image next to the automatic capture.</summary>
+    /// <summary>Optional reporter-attached evidence (WebP/PNG, base64) - a manually
+    /// chosen image next to the optional region capture.</summary>
     string? EvidenceImageBase64 = null,
     /// <summary>MIME type of <see cref="EvidenceImageBase64"/> (image/webp, image/png, image/jpeg).</summary>
     string? EvidenceContentType = null,
-    /// <summary>Automatic screenshot of the reported region taken at click time -
-    /// the visual source of truth. Locked once captured; absent only when the
-    /// capture itself failed.</summary>
+    /// <summary>Optional screen-region capture the reporter picked manually in the
+    /// report dialog - visual context next to the content snapshot.</summary>
     string? CaptureImageBase64 = null,
     /// <summary>MIME type of <see cref="CaptureImageBase64"/>.</summary>
     string? CaptureContentType = null,
     /// <summary>Structured snapshot of the reported content (JSON, client-built):
     /// comment body, post title/body, profile bio or the decrypted chat message -
-    /// the in-content source of truth alongside the capture.</summary>
+    /// the in-content source of truth.</summary>
     string? ContentSnapshotJson = null
 );
 
