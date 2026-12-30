@@ -194,6 +194,9 @@ public interface ISpheneHub
     /// <summary>Bounded public-profile search over Community-Hub-visible
     /// (opt-in) profiles - matches display name/alias, returns slim rows.</summary>
     Task<List<PublicProfileSummaryDto>> UserSearchPublicProfiles(PublicProfileSearchDto dto);
+    /// <summary>Uniform random pick of Community-Hub-visible (opt-in) profiles for the
+    /// unsearched People tab state - same slim rows as search, no paging.</summary>
+    Task<List<PublicProfileSummaryDto>> UserGetPublicProfileSuggestions(int take);
     /// <summary>Slim public profile view (identity, avatar, banner, bio, tags, public Chronicles); null = not publicly available.</summary>
     Task<PublicProfileDto?> UserGetPublicProfile(UserDto dto);
     /// <summary>Unilateral idempotent follow/unfollow of a public profile; grants no pair/chat/sync rights. False = rejected.</summary>
