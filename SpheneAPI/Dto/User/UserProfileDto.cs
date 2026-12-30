@@ -12,4 +12,4 @@ public record UserProfileLinkDto(
 );
 
 [MessagePackObject(keyAsPropertyName: true)]
-public record UserProfileDto(UserData User, bool Disabled, bool? IsNSFW, string? ProfilePictureBase64, string? Description, string? StatusMessage = null, string? Tags = null, string? BannerImageBase64 = null, string? Theme = null, int? Visibility = null, string? RowImageBase64 = null, List<UserProfileLinkDto>? Links = null, bool? PublicProfile = null, int? Audience = null) : UserDto(User);
+public record UserProfileDto(UserData User, bool Disabled, bool? IsNSFW, string? ProfilePictureBase64, string? Description, string? StatusMessage = null, string? Tags = null, string? BannerImageBase64 = null, string? Theme = null, int? Visibility = null, string? RowImageBase64 = null, List<UserProfileLinkDto>? Links = null, bool? PublicProfile = null, int? Audience = null, int? FollowerCount = null, int? FollowingCount = null) : UserDto(User);
