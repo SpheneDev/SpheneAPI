@@ -16,7 +16,9 @@ public record UserProfileGalleryImageDto(
     DateTime CreatedAt,
     long? AlbumId,
     int LikeCount,
-    bool LikedByMe
+    bool LikedByMe,
+    /// <summary>Content-addressed media hash - stamped once the payload reached the file server; old servers omit it.</summary>
+    string? ImageMediaHash = null
 );
 
 /// <summary>A named photo album on a user's profile gallery.</summary>
@@ -91,6 +93,13 @@ public record UserProfileGalleryAlbumUpdateDto(
 /// <summary>Toggles the caller's like on someone else's profile photo.</summary>
 [MessagePackObject(keyAsPropertyName: true)]
 public record UserProfileGalleryImageLikeDto(
+    UserData User,
+    long ImageId
+) : UserDto(User);
+
+/// <summary>Single profile-photo read - the viewer upgrades a feed thumbnail to the canonical full payload on demand.</summary>
+[MessagePackObject(keyAsPropertyName: true)]
+public record UserProfileGalleryImageRequestDto(
     UserData User,
     long ImageId
 ) : UserDto(User);
