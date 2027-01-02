@@ -20,7 +20,11 @@ public record PublicProfileDto(
     string? StatusMessage = null,
     List<UserProfileLinkDto>? Links = null,
     List<UserProfileGalleryImageDto>? Gallery = null,
-    List<UserProfileGalleryAlbumDto>? Albums = null);
+    List<UserProfileGalleryAlbumDto>? Albums = null,
+    /// <summary>Public-profile follow edges pointing at this user; null on old servers.</summary>
+    int? FollowerCount = null,
+    /// <summary>Public profiles this user follows; null on old servers.</summary>
+    int? FollowingCount = null);
 
 /// <summary>Immediate, unilateral follow/unfollow of a public profile.
 /// <paramref name="Follow"/> = desired edge state; the call is idempotent.</summary>

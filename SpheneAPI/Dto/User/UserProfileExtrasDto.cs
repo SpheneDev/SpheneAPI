@@ -18,7 +18,10 @@ public record UserProfileGalleryImageDto(
     int LikeCount,
     bool LikedByMe,
     /// <summary>Content-addressed media hash - stamped once the payload reached the file server; old servers omit it.</summary>
-    string? ImageMediaHash = null
+    string? ImageMediaHash = null,
+    /// <summary>Unique non-owner viewers - deduplicated on (image, viewer)
+    /// server-side; null on rows from older servers.</summary>
+    int? ViewCount = null
 );
 
 /// <summary>A named photo album on a user's profile gallery.</summary>

@@ -24,7 +24,10 @@ public record SyncshellGalleryImageDto(
     List<string>? AllowedUids = null,
     /// <summary>Content-addressed media hash - set instead of
     /// <see cref="ImageBase64"/> once the payload lives on the file server.</summary>
-    string? ImageMediaHash = null
+    string? ImageMediaHash = null,
+    /// <summary>Unique non-uploader viewers - deduplicated on (image, viewer)
+    /// server-side; null on rows from older servers.</summary>
+    int? ViewCount = null
 );
 
 /// <summary>Single-image read - the viewer uses this to upgrade a feed thumbnail to the canonical full-resolution gallery row on demand.</summary>
